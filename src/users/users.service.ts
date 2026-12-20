@@ -1,10 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 
 @Injectable()
 export class UsersService {
   create(createUserDto: CreateUserDto) {
+    //login exception
+    if (createUserDto.name=='abc'){
+      throw new HttpException(
+        'Name cannot be abc',
+        HttpStatus.BAD_REQUEST
+      );
+    }
     return 'This action adds a new user';
   }
 

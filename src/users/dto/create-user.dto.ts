@@ -1,15 +1,11 @@
-import{
-    IsString,
-    IsEmail,
-    IsNotEmpty,
-    isNotEmpty,
-} from 'class-validator'
+import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateUserDto {
-    @IsNotEmpty({message:"Name Hala"})
-    @IsString()
-    name: string;
+  @IsNotEmpty({ message: 'You need to input name' })
+  @IsString()
+  name: string;
 
-    @IsEmail()
-    email:string;
+  @IsNotEmpty({ message: 'You need to input email' })
+  @IsEmail()
+  email: string;
 }
